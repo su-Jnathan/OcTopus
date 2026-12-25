@@ -1,0 +1,8 @@
+# Base de données et fichiers envoyés par les utilisateurs
+donnees/
+
+# Environnement Python et paquets téléchargés
+.venv/
+paquets/
+__pycache__/
+.pytest_cache/

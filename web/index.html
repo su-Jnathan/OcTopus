@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Le navigateur bloque toute ressource venant d'un autre site. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <title>OcTopus</title>
+  <link rel="icon" href="images/tete.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <noscript>OcTopus a besoin de JavaScript. Activez-le puis rechargez la page.</noscript>
+
+  <!-- Écran 1 : l'arrivée -->
+  <main id="ecran-arrivee" class="arrivee" hidden>
+    <div class="arrivee-image"><img src="images/pieuvre.svg" alt=""></div>
+    <button class="bouton-theme" type="button"></button>
+    <form id="formulaire-arrivee" class="arrivee-formulaire" novalidate>
+      <h1>OcTopus</h1>
+      <p class="accroche">Discutez et partagez des fichiers avec toute la salle, sans Internet.</p>
+
+      <div class="choix-photo">
+        <div id="apercu-photo"></div>
+        <div>
+          <label class="bouton-discret" for="champ-photo">Choisir une photo</label>
+          <input id="champ-photo" class="invisible" type="file" accept="image/jpeg,image/png,image/webp">
+          <button id="retirer-photo" class="lien" type="button" hidden>Retirer la photo</button>
+          <p class="aide">Facultatif. JPEG, PNG ou WebP, 5 Mo maximum.</p>
+        </div>
+      </div>
+
+      <label for="champ-pseudo">Votre pseudo</label>
+      <input id="champ-pseudo" type="text" maxlength="40" autocomplete="off" spellcheck="false"
+             aria-describedby="erreur-arrivee">
+      <p id="erreur-arrivee" class="erreur" role="alert"></p>
+      <button id="bouton-entrer" class="bouton" type="submit">Entrer dans le chat</button>
+    </form>
+  </main>
+
+  <!-- Écran 2 : le chat -->
+  <div id="ecran-chat" class="chat" hidden>
+    <aside class="connectes" aria-labelledby="titre-connectes">
+      <div class="connectes-tete">
+        <img src="images/tete.svg" alt="">
+        <div>
+          <p class="marque">OcTopus</p>
+          <h2 id="titre-connectes">Connectés</h2>
+        </div>
+      </div>
+      <ul id="liste-connectes"></ul>
+    </aside>
+
+    <main class="principal">
+      <div class="barre">
+        <nav class="onglets" aria-label="Pages">
+          <button id="onglet-discussion" type="button" aria-current="page">Discussion</button>
+          <button id="onglet-fichiers" type="button">Fichiers</button>
+        </nav>
+        <p id="etat" class="etat" role="status"></p>
+        <button class="bouton-theme" type="button"></button>
+      </div>
+
+      <div class="pages">
+      <!-- Page « Discussion » -->
+      <section id="page-discussion" class="discussion" aria-label="Discussion">
+      <div id="messages" class="messages" role="log" aria-label="Messages" tabindex="0"></div>
+      <p id="aucun-message" class="aucun-message" hidden>
+        Aucun message pour l'instant. Écrivez le premier ou déposez un fichier ici.
+      </p>
+
+      <form id="formulaire-message" class="redaction">
+        <button id="nouveaux-messages" class="nouveaux" type="button" hidden>Voir les nouveaux messages</button>
+        <p id="erreur-chat" class="erreur" role="alert"></p>
+
+        <div id="envoi-en-cours" class="bandeau" hidden>
+          <span id="envoi-texte" class="bandeau-nom"></span>
+          <progress id="envoi-barre" max="100" value="0" aria-label="Progression de l'envoi"></progress>
+          <button id="annuler-envoi" class="lien" type="button">Annuler l'envoi</button>
+        </div>
+        <div id="piece-jointe" class="bandeau" hidden>
+          <span id="piece-jointe-nom" class="bandeau-nom"></span>
+          <button id="retirer-fichier" class="lien" type="button">Retirer le fichier</button>
+        </div>
+
+        <div class="redaction-ligne">
+          <label id="bouton-fichier" class="bouton-discret" for="champ-fichier">Joindre un fichier</label>
+          <input id="champ-fichier" class="invisible" type="file">
+          <textarea id="champ-message" rows="1" maxlength="2000" aria-label="Votre message"
+                    placeholder="Écrivez à toute la salle"></textarea>
+          <button class="bouton" type="submit">Envoyer</button>
+        </div>
+      </form>
+      </section>
+
+      <!-- Page « Fichiers » : tous les fichiers partagés -->
+      <section id="page-fichiers" class="fichiers" aria-label="Fichiers" hidden>
+        <input id="recherche-fichier" class="recherche" type="search" autocomplete="off"
+               placeholder="Chercher un nom de fichier ou un pseudo" aria-label="Chercher un fichier">
+        <p id="avis-fichiers" class="avis" role="status"></p>
+        <ul id="liste-fichiers"></ul>
+      </section>
+      </div>
+    </main>
+
+    <div id="zone-depot" class="zone-depot" hidden>Déposez le fichier pour le joindre</div>
+  </div>
+</body>
+</html>
