@@ -1,10 +1,30 @@
 # OcTopus
 
+<!-- GitHub choisit le logo selon le thème clair ou sombre du visiteur. -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="octopus-logo-fond-sombre.png">
+    <img src="octopus-logo-noir.png" alt="Logo OcTopus : une pieuvre à côté du nom" width="480">
+  </picture>
+</p>
+
 Chat de groupe et partage de fichiers **sans Internet**, sur un réseau local.
 Projet réalisé pour le hackathon Orange.
 
 Un PC principal (l'hôte) crée un point d'accès Wi-Fi et lance le serveur. Les autres PC rejoignent
 ce Wi-Fi et ouvrent une adresse dans leur navigateur. Rien n'est installé sur les autres PC.
+
+![La discussion : la liste des connectés à gauche, les messages et une image partagée à droite](docs/images/discussion.png)
+
+## Aperçu
+
+| Arrivée : un pseudo, une photo facultative | Fichiers : tout retrouver et rechercher |
+|---|---|
+| ![Écran d'arrivée avec le choix du pseudo et de la photo](docs/images/arrivee.png) | ![Page Fichiers avec la recherche et trois fichiers partagés](docs/images/fichiers.png) |
+
+Chacun peut aussi choisir le thème noir :
+
+![La même discussion avec le thème noir](docs/images/theme-noir.png)
 
 ## 1. Installer (sur le PC principal seulement)
 
@@ -114,6 +134,7 @@ serveur/          le serveur Python
   effacer.py      effacement par l'hôte
 web/              les pages Discussion et Fichiers, les styles (thèmes blanc et noir), les scripts, les polices et les images
 tests/            tests automatiques
+docs/images/      captures d'écran de ce README
 donnees/          base et fichiers envoyés, créé au premier lancement, hors Git
 ```
 
